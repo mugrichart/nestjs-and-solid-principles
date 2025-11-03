@@ -1,4 +1,5 @@
 import { Injectable } from "@nestjs/common";
+import { PaypalGateway, PAYMENT_METHOD, PaymentGateway } from "./payment.gateway";
 
 @Injectable()
 export class PaymentService {
@@ -11,6 +12,22 @@ export class PaymentService {
             //Process paypal payment
         } else {
             // Handle any other payment method
+        }
+    }
+
+    // ✅ Good
+    private paymentGateways: Record<string, PaymentGateway> = {};
+
+    public registerPaymentGateway(paymentMethod: PAYMENT_METHOD, gateway: PaymentGateway) {
+        this.paymentGateways[paymentMethod] = gateway;
+    }
+
+    public async processPayment(order: object, paymentMethod: PAYMENT_METHOD) {
+        const gateway = this.paymentGateways[paymentMethod]
+        if (gateway) {
+            await gateway.processPayment(order);
+        } else {
+            throw new Error('Unsupported payment method')
         }
     }
 }
