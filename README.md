@@ -7,7 +7,9 @@
   Software entities should be open for extension, but closed for modification. New features should be added without altering existing code, and this increases stability and flexibility
 
 ## LSP: Liskov Substitution Principle
+  Subtypes should be substitutable for base types. A sub class should work in place of a parent class wthout causing errors.
 
 ## ISP: Interface Segregation Principle
+  High-level modules should not be forced to depend on interfaces they don't use. This encourages creating small, more specific interfaces, instead of one large, all-purpose interface.
 
 ## DIP: Dependency Inversion Principle
