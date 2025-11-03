@@ -1,8 +1,11 @@
 
-import { Controller, Post, Body } from "@nestjs/common"
+import { Controller, Post, Body, Inject, Param, Get } from "@nestjs/common"
 import { EmailsService } from "../emails/emails.service"
 import { OrdersService } from "./orders.service"
 import { IsNumber } from 'class-validator'
+import { PricingService } from "../pricing/pricing.service";
+import { RegularPricingstrategy } from "../pricing/regular-pricing-strategy.service";
+import { SalePricingstrategy } from "../pricing/sale-pricing-strategy";
 
 class SubmitOrderDto {
     @IsNumber()
@@ -13,6 +16,8 @@ class SubmitOrderDto {
 export class OrdersController {
 
     constructor(
+        @Inject(RegularPricingstrategy)
+        private pricingService: PricingService,
         private ordersService: OrdersService,
         private emailsService: EmailsService
     ) {}
@@ -34,5 +39,12 @@ export class OrdersController {
             orderNumber: createdOrder.orderId
         }
 
+    }
+
+    @Get('/pricing/:id')
+    public async calculateOrderPrice(
+        @Param('id') id: string
+    ): Promise<{ price: number }> {
+        return { price: this.pricingService.calculatePrice(2)}
     }
 }

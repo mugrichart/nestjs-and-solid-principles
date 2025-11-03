@@ -1,6 +1,7 @@
 
-import { Injectable } from "@nestjs/common";
+import { Injectable, Inject } from "@nestjs/common";
 import { EmailsService } from "../emails/emails.service";
+
 
 @Injectable()
 export class OrdersService {
